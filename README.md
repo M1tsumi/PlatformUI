@@ -1,29 +1,46 @@
 # PlatformUI
 
-PlatformUI is a Python-native UI toolkit that lets you build real desktop apps without cramming a browser into every window. It talks directly to the system toolkits (WinUI, AppKit, GTK) so your app looks like it belongs on the machine your users actually own.
+![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.9%2B-brightgreen.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
+![Status](https://img.shields.io/badge/status-early%20development-orange.svg)
 
-## Why PlatformUI?
-1. **Feels native** – Widgets are mapped to the OS controls, so you get proper fonts, animations, and accessibility for free.
-2. **Friendly to Python devs** – Small, expressive API surface; no JS/HTML detours.
-3. **Fast to ship** – Ship a single codebase to Windows, macOS, and Linux while keeping the bundle lean.
+Native desktop GUIs in Python without the Electron tax.
 
-## Key Features
-- Application lifecycle manager with backend auto-detection.
-- Window abstraction plus `VBox`, `HBox`, and `Grid` layouts.
-- Core widget set: Label, Button, TextField, Checkbox, Dropdown, Slider, ListView, TreeView, and Container.
-- Unified event dispatcher and type-safe event metadata.
-- Theming helper that adapts to each platform’s accent colors.
-- Stubbed Win/macOS/Linux backends so you can prototype the API before wiring in full bindings.
+PlatformUI talks directly to the OS—WinUI on Windows, AppKit on macOS, GTK on Linux. Your app gets real native widgets, not some web view pretending to be a desktop app.
 
-## Getting Started
+## The problem
+
+You've got a Python script that needs a GUI. Maybe it's an internal tool, maybe a side project. You look at your options and they all involve bundling Chromium. Suddenly your 50KB utility is a 200MB download.
+
+That seems... excessive.
+
+## What this does differently
+
+PlatformUI uses the UI toolkit that's already on the user's machine:
+
+- Native widgets that match the OS. Screen readers work. Keyboard navigation works. Dark mode works. All the accessibility stuff the platform provides, you get for free.
+- Pure Python. No HTML templates, no CSS files, no JavaScript callbacks. Just Python.
+- Same code runs on Windows, macOS, and Linux. Write it once, ship it everywhere.
+
+## Current features
+
+- Application and window management
+- Layout containers: `VBox`, `HBox`, `Grid`
+- Widgets: Label, Button, TextField, Checkbox, Dropdown, Slider, ListView, TreeView
+- Event handling that actually makes sense
+- Platform-appropriate styling
+- Stub backends for API exploration
+
+## Installation
 
 ```bash
-git clone https://example.com/platformui.git
-cd PlatformUI
+git clone https://github.com/yourname/platformui.git
+cd platformui
 pip install -e .
 ```
 
-### Say Hello
+## Quick example
 
 ```python
 import platformui as ui
@@ -51,33 +68,28 @@ if __name__ == "__main__":
     main()
 ```
 
-## Project Structure
+## Repository structure
 
 ```
 platformui/
-├── platformui/           # Package source
-├── docs/                 # Getting Started, API reference
-├── examples/             # Sample apps (coming soon)
-├── tests/                # Unit + integration suites
-├── CHANGELOG.md          # Release notes
-└── pyproject.toml        # Build metadata
+├── platformui/           # Main package
+├── docs/                 # Documentation
+├── examples/             # Sample applications
+├── tests/                # Test suite
+├── CHANGELOG.md
+└── pyproject.toml
 ```
 
-## Roadmap Snapshot
-- ✅ Phase 1: Foundation (scaffolding, app/window/core backends)
-- 🚧 Phase 2: Core widgets & Win backend hardening
-- 🗺️ Phase 3+: macOS/Linux production bindings, advanced widgets, theming, docs polish
+## Status
 
-Check `plan.md` for the full, living roadmap (it stays out of Git thanks to `.gitignore`).
+Phase 1 is complete—basic app lifecycle, window management, and the backend abstraction layer. Currently working on Phase 2: fleshing out the widget set and getting the Windows backend production-ready. After that comes macOS and Linux backends, more widgets, and documentation.
+
+See `plan.md` for the full roadmap.
 
 ## Contributing
-1. Fork & clone
-2. Create a virtual env (`python -m venv .venv`)
-3. Install dev deps (`pip install -e .`)
-4. Run tests (`pytest` – suites landing soon)
 
-Open an issue if you’re unsure where to start—we love pairing on platform bindings and widgets.
+Fork the repo, create a virtualenv, install with `pip install -e .`, and run tests with `pytest`. If you're not sure where to start, open an issue and we can figure out something that matches your interests.
 
 ## License
 
-MIT. Use it, remix it, ship something delightful.
+Apache 2.0

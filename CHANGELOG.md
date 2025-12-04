@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented here.
+All notable changes to this project will be documented here. 
 
 ## [1.0.0] - 2025-12-04
 ### Added
